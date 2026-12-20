@@ -18,21 +18,131 @@
    ========================================================= */
 
 /* ===== VARIABLES : charte graphique ===== */
+:root {
+  --vert-fonce: #0E4B1C;   /* en-tête, boutons */
+  --vert-titre: #067D06;   /* titres, élément actif du menu */
+  --sauge: #7FA584;        /* pied de page, verdict */
+  --fond: #F8F8ED;         /* fond des pages */
+  --pilule: #D9D9D9;       /* boutons du menu */
+  --lavande: #B1ACBE;      /* carte claire */
+  --violet: #6B657B;       /* carte foncée */
+  --blanc: #FFFFFF;
+  --noir: #000000;
+  --police-titre: "Lakki Reddy", Georgia, serif;
+  --police-texte: Inter, Arial, sans-serif;
+  --rayon: 6px;
+}
 
 
 /* ===== BASE ===== */
+*{ box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  color: var(--noir);
+  font: 1rem/1.6 var(--police-texte);
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p + p { margin-top: .75rem; }
 
 
 /* ===== EN-TÊTE ET MENU ===== */
 
-
+.entete { position: sticky; top: 0; z-index: 10; background: var(--vert-fonce); }
+.entete-interieur {
+  max-width: 1280px; margin: 0 auto; padding: .9rem 1.75rem;
+  display: flex;  justify-content: space-between;flex-wrap: wrap; align-items: center;
+ gap: .75rem 1.5rem;
+}
+.logo {
+  display: flex; align-items: center; gap: .6rem;
+  color: var(--blanc); font: italic 1.2rem Georgia, serif; text-decoration: none;
+}
+.menu ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.menu a {
+  display: block; background: var(--pilule); color: var(--noir);
+  font-weight: 800; font-size: .85rem; padding: .4rem .8rem;
+  border-radius: 999px; text-decoration: none;
+}
+.menu a:hover { background: var(--blanc); }
+.menu a[aria-current="page"] { background: var(--vert-titre); color: var(--blanc); }
 /* ===== CONTENU ===== */
+.contenu { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto;  padding: 48px 16px; }
+h1 {
+  font:  3.2rem/1.1 var(--police-titre);
+  color: var(--vert-titre); text-align: center; margin-bottom: 1.5rem;
+}
+h2 { font:  1.9rem/1.2 var(--police-titre); text-align: center; margin: 2.75rem 0 1.25rem; }
+h3 { font:  1.3rem/1.2 var(--police-titre); }
+.appel { text-align: center; }
+.contenu > .appel { margin-top: 2rem; }
+
+.bouton {
+  display: inline-block; background: var(--vert-fonce); color: var(--blanc);
+  font: 800 1rem var(--police-texte); padding: .8rem 1.6rem;
+  border: 0; border-radius: 999px; text-decoration: none; cursor: pointer;
+}
+.bouton:hover { background: var(--vert-titre); }
+.lien { color: var(--vert-fonce); font-weight: 800; }
+
+.resultats {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 1.5rem 3rem;
+}
+.resultats .cartes { flex: 1 1 360px; justify-content: center; }
+
+
+.titre-accueil { font-size: 4.6rem; margin-bottom: 2rem; }
+
+
+.drone {
+  flex: none; width: 260px; height: 260px;
+  transform-origin: 50% 50%;
+  animation: tourner 12s linear infinite;
+}
+@keyframes tourner {
+  to { transform: rotate(360deg); }
+}
 
 
 /* ===== FORMULAIRES ===== */
 
 
 /* ===== PIED DE PAGE ===== */
-
+.pied { background: var(--sauge); color: var(--noir); }
+.pied-interieur { max-width: 1280px; margin: 0 auto; padding: 2rem; }
+.pied-titre { font: 800 1.75rem/1.2 var(--police-texte); }
 
 /* ===== RESPONSIVE ===== */
+.rangee { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
+.rangee > * { flex: 1 1 320px; min-width: 0; }
+.rangee-haut { align-items: flex-start; }
+.rangee-espacee { margin-top: 2.5rem; }
+
+.cartes { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
+.carte {
+  flex: 1 1 max(220px, 30%); min-width: 0;
+  padding: 1.25rem; border-radius: var(--rayon);
+  background: var(--violet); color: var(--blanc);
+}
+.cartes-compactes .carte { flex: 0 1 170px; }
+.carte-claire { background: var(--lavande); color: var(--noir); }
+.carte-blanche { background: var(--blanc); color: var(--noir); text-align: center; }
+.carte h3, .carte-titre { text-align: center; margin: 0 0 .5rem; font: 400 1.3rem/1.2 var(--police-titre); }
+.carte-valeur { font: 400 1.9rem/1.1 var(--police-titre); color: var(--vert-titre); text-align: center; }
+.carte-libelle { font-size: .9rem; text-align: center; }
+.carte-categorie {
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  padding: 0 0 1.25rem; overflow: hidden;
+  background: var(--blanc); color: var(--noir); text-align: center;
+}
+.carte-categorie img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.carte-categorie h3 { margin-top: .6rem; color: var(--vert-titre); }
+.carte-categorie p { padding: 0 1rem; }
+.carte-categorie .bouton { margin-top: auto; }
+

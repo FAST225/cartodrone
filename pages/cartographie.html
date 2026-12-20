@@ -10,9 +10,14 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+
+ <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="../index.html">
+        <img src="../images/logo.png" alt="" width="48" height="26">
+        <span>CartoDrone</span>
+      </a>
+    <nav class="menu" id="menu-principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html" aria-current="page">Cartographie</a></li>
@@ -23,21 +28,71 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-  </header>
+  </div>
+</header>
 
   <main>
-    <h1>Cartographie de la parcelle par drone</h1>
+    <h1>Cartographie par drone</h1>
 
-    <!-- TODO :
-      Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
-      planification de la mission, collecte, traitement, carte obtenue et surface.
-      Ajoutez votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-cartographie.md.
-    -->
+    <div class="rangee">
+      <p>La parcelle a été cartographiée avec un drone et un GPS. Les photos aériennes se recoupent, puis un logiciel les assemble en une carte unique (orthomosaïque) sur laquelle on mesure la surface et les formes du terrain.</p>
+      <img class="media" src="../images/cartographie-drone.jpg" alt="Vue aérienne de la parcelle prise par le drone" width="800" height="500">
+    </div>    <section aria-labelledby="titre-etapes">
+      <h2 id="titre-etapes">Les étapes</h2>
+      <div class="cartes">
+        <article class="carte carte-claire">
+          <h3>1. Planification</h3>
+          <p>Zone à couvrir, hauteur de vol, recouvrement des photos, météo et sécurité.</p>
+        </article>
+        <article class="carte carte-sombre">
+          <h3>2. Collecte</h3>
+          <p>Vol automatique et relevé de points de contrôle au GPS.</p>
+        </article>
+        <article class="carte carte-claire">
+          <h3>3. Traitement</h3>
+          <p>Assemblage des photos, carte finale et calcul de la surface.</p>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats">Résultats</h2>
+      <div class="resultats">
+        <div class="cartes cartes-compactes">
+          <article class="carte carte-blanche">
+            <p class="carte-valeur">… ha</p>
+            <p class="carte-libelle">Surface de la parcelle</p>
+          </article>
+          <article class="carte carte-blanche">
+            <p class="carte-valeur">… m</p>
+            <p class="carte-libelle">Hauteur de vol</p>
+          </article>
+          <article class="carte carte-blanche">
+            <p class="carte-valeur">…</p>
+            <p class="carte-libelle">Orthophotos</p>
+          </article>
+        </div>
+        <img class="drone" src="../images/drone.svg" alt="Drone à quatre hélices" width="260" height="260" loading="lazy">
+      </div>
+    </section>
+    <div class="rangee rangee-espacee rangee-haut">
+      <figure>
+        <img class="media" src="../images/cartographie-orthomosaique.jpg" alt="Carte de la parcelle obtenue en assemblant les photos du drone" width="800" height="500">
+        <figcaption>Orthomosaïque de la parcelle</figcaption>
+      </figure>
+      <video class="video" controls  poster="../images/video-cartographie.jpg" aria-label="Vidéo : le vol du drone au-dessus de la parcelle">
+        <source src="../videos/cartographie.mp4" type="video/mp4">
+        Votre navigateur ne lit pas les vidéos. <a href="../videos/cartographie.mp4">Télécharger la vidéo</a>.
+      </video>
+    </div>
+
+    <p class="appel">Pour aller plus loin : <a class="lien" href="https://fr.wikipedia.org/wiki/Photogramm%C3%A9trie" >ressource web sur la photogrammétrie par drone (nouvelle fenêtre)</a></p>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied">
+    <div class="pied-interieur">
+       <p class="pied__titre">CartoDrone</p>
+    <p>CartoDrone · Brief 3 · Décembre 2026 · FAKAYODE ABDUL SOBUR TITILOPE</p>
+    </div>
   </footer>
 </body>
 </html>

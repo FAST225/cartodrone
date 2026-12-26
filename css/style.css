@@ -99,6 +99,23 @@ h3 { font:  1.3rem/1.2 var(--police-titre); }
 
 .titre-accueil { font-size: 4.6rem; margin-bottom: 2rem; }
 
+.horizons { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.horizon { display: flex;  gap: 1rem; align-items: flex-start; }
+.horizon-lettre {
+  flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--vert-fonce); color: var(--blanc); font-weight: 800;
+}
+
+.etape-numero { display: block; font: 400 2.2rem/1.1 var(--police-titre); color: var(--vert-titre); }
+.carte-horizon h3 { color: var(--vert-titre); }
+figcaption {
+    margin-top: .5rem;
+    font-size: .9rem;
+    color: #333;
+    text-align: center;
+}
+
 
 .drone {
   flex: none; width: 260px; height: 260px;
@@ -121,7 +138,7 @@ h3 { font:  1.3rem/1.2 var(--police-titre); }
 /* ===== RESPONSIVE ===== */
 .rangee { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
 .rangee > * { flex: 1 1 320px; min-width: 0; }
-.rangee-haut { align-items: flex-start; }
+.rangee-haut {dispaly:flex;  align-items: flex-start; }
 .rangee-espacee { margin-top: 2.5rem; }
 
 .cartes { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
@@ -145,4 +162,5 @@ h3 { font:  1.3rem/1.2 var(--police-titre); }
 .carte-categorie h3 { margin-top: .6rem; color: var(--vert-titre); }
 .carte-categorie p { padding: 0 1rem; }
 .carte-categorie .bouton { margin-top: auto; }
+.cartes-4 .carte { flex-basis: max(200px, 22%); }
 

@@ -1,43 +1,116 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Résultats et interprétation des analyses physico-chimiques du sol de la parcelle : pH, azote, phosphore, potassium, matière organique.">
+  <meta name="description"
+    content="Résultats et interprétation des analyses physico-chimiques du sol de la parcelle : pH, azote, phosphore, potassium, matière organique.">
   <title>Analyses du sol — CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav class="menu" id="menu-principal" aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html" aria-current="page">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="../index.html">
+        <img src="../images/logo.png" width="48" height="26">
+        <span>CartoDrone</span>
+      </a>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="cartographie.html">Cartographie</a></li>
+          <li><a href="fosse.html">Fosse pédologique</a></li>
+          <li><a href="analyses.html" aria-current="page">Analyses du sol</a></li>
+          <li><a href="recommandation.html">Recommandation</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="contenu" id="contenu">
     <h1>Analyses du sol</h1>
 
-    <!-- TODO :
-      Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
-      phosphore, potassium, matière organique…) : méthode, résultats, interprétation.
-      Ajoutez au moins un lien vers une ressource web fiable.
-      Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
-    -->
+    <div class="rangee">
+      <p>Des échantillons prélevés dans chaque horizon sont analysés en laboratoire. Les résultats donnent la carte
+        d’identité chimique et physique du sol et servent de base à la recommandation de cultures.</p>
+      <img class="media" src="../images/echantillon.jpeg" alt="Prélèvement d’un échantillon de sol dans la fosse"
+        width="800" height="500">
+    </div>
+
+    <section aria-label="titre-resultats">
+      <h2 id="titre-resultats">Résultats de la parcelle</h2>
+      <div class="cartes">
+        <article class="carte carte-blanche parametre">
+          <h3>pH eau</h3>
+          <p class="carte-valeur">… <span class="unite"></span></p>
+          <p class="carte-libelle">Acide, neutre ou basique ?</p>
+        </article>
+        <article class="carte carte-blanche parametre">
+          <h3>Azote (N)</h3>
+          <p class="carte-valeur">… <span class="unite">kg/ha</span></p>
+          <p class="carte-libelle">Teneur en azote</p>
+        </article>
+        <article class="carte carte-blanche parametre">
+          <h3>Phosphore (P₂O₅)</h3>
+          <p class="carte-valeur">… <span class="unite">kg/ha</span></p>
+          <p class="carte-libelle">Teneur en phosphore</p>
+        </article>
+        <article class="carte carte-blanche parametre">
+          <h3>Potassium (K₂O)</h3>
+          <p class="carte-valeur">… <span class="unite">kg/ha</span></p>
+          <p class="carte-libelle">Teneur en potassium</p>
+        </article>
+        <article class="carte carte-blanche parametre">
+          <h3>Matière organique</h3>
+          <p class="carte-valeur">… <span class="unite">%</span></p>
+          <p class="carte-libelle">Teneur en matière organique</p>
+        </article>
+        <article class="carte carte-blanche parametre">
+          <h3>Texture</h3>
+          <p class="carte-valeur">… <span class="unite"></span></p>
+          <p class="carte-libelle">Sableuse, limoneuse, argileuse…</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="cartes cartes-espacees">
+      <article class="carte carte-claire">
+        <h2 class="carte-titre">Méthode</h2>
+        <p>Prélèvement, séchage, tamisage puis analyse en laboratoire. Les résultats en mg/kg sont convertis en kg/ha
+          avec la densité apparente du sol.</p>
+      </article>
+      <article class="carte">
+        <h2 class="carte-titre">Interprétation</h2>
+        <p>Les points forts et les limites du sol, et ce qu’ils changent pour le choix des cultures.</p>
+      </article>
+    </div>
+
+    <div class="rangee rangee-espacee">
+      <video class="video" controls poster="../images/echantillon.jpeg"
+        aria-label="Vidéo : de l’échantillon au résultat">
+        <source src="../videos/analyses.mp4" type="video/mp4">
+        Votre navigateur ne lit pas les vidéos. <a href="../videos/analyses.mp4">Télécharger la vidéo</a>.
+      </video>
+      <div class="appel">
+        <p>Pour comprendre le pH : <a class="lien" href="https://fr.wikipedia.org/wiki/Potentiel_hydrog%C3%A8ne"
+            target="_blank" rel="noopener noreferrer">ressource web (nouvelle fenêtre)</a></p>
+        <p><a class="bouton" href="recommandation.html">Essayer la recommandation</a></p>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+
+  <footer class="pied">
+    <div class="pied-interieur">
+      <p class="pied-titre">CartoDrone</p>
+      <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    </div>
   </footer>
 </body>
+
 </html>

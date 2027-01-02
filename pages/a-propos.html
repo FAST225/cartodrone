@@ -10,9 +10,13 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav class="menu" id="menu-principal" aria-label="Menu principal">
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="index.html">
+        <img src="../images/logo.png" alt="" width="48" height="26">
+        <span>CartoDrone</span>
+      </a>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="cartographie.html">Cartographie</a></li>
@@ -23,20 +27,53 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="contenu" id="contenu">
     <h1>À propos</h1>
+        <div class="rangee">
+      <img class="portrait" src="../images/equipes.jpeg" alt="Portrait de l’auteur du projet" width="600" height="600" >
+      <div class="identitee">
+        <h2 >Qui suis-je ?</h2>
+        <p>Développeur débutant et apprenti agronome, j’ai créé CartoDrone pour le cours de pédologie. </p>
+      </div>
+    </div>
 
-    <!-- TODO :
-      Présentez-vous, le contexte du projet (formation, cours de pédologie),
-      les partenaires du terrain, les sources de vos données et les crédits
-      des images et des vidéos.
-    -->
+    <section aria-label="titre-projet">
+      <h2 id="titre-projet">Le projet</h2>
+      <div class="cartes">
+        <article class="carte carte--claire">
+          <h3>Contexte</h3>
+          <p>Brief 3 · du 8 au 18 décembre 2026 · projet individuel de formation.</p>
+        </article>
+        <article class="carte">
+          <h3>Objectif</h3>
+          <p>Aider les futurs élèves à comprendre la cartographie par drone, la fosse pédologique et l’analyse du sol.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="titre-credits">
+      <h2 id="titre-credits">Sources et crédits</h2>
+      <div class="cartes">
+        <article class="carte carte--blanche">
+          <p>Données agronomiques : cours et fiches techniques </p>
+        </article>
+        <article class="carte carte--blanche">
+          <p>Images et vidéos : réalisées par moi </p>
+        </article>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+
+  <footer class="pied">
+    <div class="pied-interieur">
+      <p class="pied-titre">CartoDrone</p>
+      <p>CartoDrone · Brief 3 · Décembre 2026 · FAKAYODE ABDUL SOBUR TITILOPE</p>
+    </div>
   </footer>
 </body>
 </html>

@@ -1,45 +1,95 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et quelles quantités d'éléments ajouter.">
+  <meta name="description"
+    content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et quelles quantités d'éléments ajouter.">
   <title>Recommandation — CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav class="menu" id="menu-principal" aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="index.html">
+        <img src="../images/logo.png" alt="" width="48" height="26">
+        <span>CartoDrone</span>
+      </a>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="cartographie.html">Cartographie</a></li>
+          <li><a href="fosse.html">Fosse pédologique</a></li>
+          <li><a href="analyses.html">Analyses du sol</a></li>
+          <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h1>Outil de recommandation de cultures</h1>
+  <main class="contenu" is="contenu">
+    <h1 class="titre-accueil">Quelle culture pour ma parcelle ?</h1>
+    <p class="chapeau">Choisissez une culture : l’outil compare ses besoins aux analyses du sol et indique les apports à
+      prévoir.</p>
 
-    <!-- TODO :
-      L'utilisateur choisit une culture. La page lui indique :
-      - si la culture peut réussir ou non dans les conditions actuelles du sol ;
-      - les quantités de chaque élément à ajouter (par hectare et pour la parcelle).
-      Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
-      la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
-    -->
+    <form class="formulaire-culture" id="formulaireCulture" action="#">
+      <div class="champ">
+        <label for="culture">Culture</label>
+
+        <select id="culture" name="culture" required>
+          <option value="">Choisissez une culture</option>
+        </select>
+      </div>
+      <button class="bouton" type="submit" id="boutonAnalyser">Analyser</button>
+    </form>
+
+    <template id="modeleVerdict">
+      <div class="verdict">
+        <p class="verdict-titre"></p>
+        <p class="verdict-texte"></p>
+      </div>
+    </template>
+
+    <template id="modeleApport">
+      <article class="carte carte-blanche carte-apport">
+        <h3 class="apport-element"></h3>
+        <dl class="carte-details">
+          <div>
+            <dt>Sol actuel</dt>
+            <dd class="apport-sol"></dd>
+          </div>
+          <div>
+            <dt>Besoin</dt>
+            <dd class="apport-besoin"></dd>
+          </div>
+          <div>
+            <dt>À ajouter par hectare</dt>
+            <dd class="apport-hectare"></dd>
+          </div>
+          <div>
+            <dt>Pour la parcelle</dt>
+            <dd class="apport-parcelle"></dd>
+          </div>
+        </dl>
+      </article>
+    </template>
+    
+
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied">
+    <div class="pied-interieur">
+      <p class="pied-titre">CartoDrone</p>
+      <p>CartoDrone · Brief 3 · Décembre 2026 · FAKAYODE ABDUL SOBUR TITILOPE</p>
+    </div>
   </footer>
 </body>
+
 </html>

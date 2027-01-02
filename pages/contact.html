@@ -1,43 +1,97 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Contactez l'auteur du projet CartoDrone pour une question ou une demande de conseil.">
+  <meta name="description"
+    content="Contactez l'auteur du projet CartoDrone pour une question ou une demande de conseil.">
   <title>Contact — CartoDrone</title>
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav class="menu" id="menu-principal" aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="entete">
+    <div class="entete-interieur">
+      <a class="logo" href="index.html">
+        <img src="../images/logo.png" alt="" width="48" height="26">
+        <span>CartoDrone</span>
+      </a>
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="cartographie.html">Cartographie</a></li>
+          <li><a href="fosse.html">Fosse pédologique</a></li>
+          <li><a href="analyses.html">Analyses du sol</a></li>
+          <li><a href="recommandation.html">Recommandation</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="contenu" id="contenu">
     <h1>Contact</h1>
+    <p class="chapeau">Une question sur la parcelle, les analyses ou une culture ? Écrivez-moi.</p>
 
-    <!-- TODO :
-      Formulaire de contact amélioré : en plus du nom, de l'e-mail et du message,
-      ajoutez des champs utiles aux visiteurs (profil, objet de la demande,
-      culture concernée…). Chaque champ a son <label>. La validation et les
-      messages sont gérés en JavaScript (section FORMULAIRE DE CONTACT de js/script.js).
-    -->
+    <form class="formulaire" id="formulaireContact" action="#">
+      <div class="champs">
+        <div class="champ">
+          <label for="nom">Nom *</label>
+          <input id="nom" name="nom" type="text" placeholder="Votre" required>
+        </div>
+        <div class="champ">
+          <label for="email">E-mail *</label>
+          <input id="email" name="email" type="email" placeholder="nom@exemple.com" required>
+        </div>
+        <div class="champ">
+          <label for="profil">Profil *</label>
+          <select id="profil" name="profil" required>
+            <option value="">Choisissez</option>
+            <option>Élève</option>
+            <option>Agriculteur</option>
+            <option>Enseignant</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="objet">Objet de la demande *</label>
+          <select id="objet" name="objet" required>
+            <option value="">Choisissez</option>
+            <option>Information</option>
+            <option>Conseil</option>
+            <option>Collaboration</option>
+          </select>
+        </div>
+      </div>
+      <div class="champ">
+        <label for="cultureConcernee">Culture concernée (facultatif)</label>
+        <input id="cultureConcernee" name="culture" type="text" placeholder="Maïs, manioc…">
+      </div>
+      <div class="champ">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="6" maxlength="500" required></textarea>
+        <span class="aide-champ" id="aideMessage">500 caractères maximum.</span>
+      </div>
+      <label class="consentement">
+        <input type="checkbox" name="consentement" required>
+        <span>J’accepte que mes informations servent à répondre à ma demande.</span>
+      </label>
+      <button class="bouton" type="submit">Envoyer le message</button>
+      <p class="aide-champ" id="confirmation" aria-live="polite"></p>
+    </form>
+
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied">
+    <div class="pied-interieur">
+      <p class="pied-titre">CartoDrone</p>
+      <p>CartoDrone · Brief 3 · Décembre 2026 · FAKAYODE ABDUL SOBUR TITILOPE</p>
+    </div>
   </footer>
 </body>
+
 </html>
